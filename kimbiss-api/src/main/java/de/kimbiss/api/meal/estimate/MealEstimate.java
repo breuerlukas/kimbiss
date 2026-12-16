@@ -6,6 +6,7 @@ import lombok.experimental.Accessors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +36,17 @@ public final class MealEstimate {
     return IntStream.range(0, array.length())
       .mapToObj(index -> MealEstimateItem.fromJson(array.getJSONObject(index)))
       .toList();
+  }
+
+  /**
+   * The estimate whose energy lies in the middle, the lower of the two middle
+   * ones for an even count. A whole run is kept, not a median per food: runs
+   * name and split the foods differently, so their items do not line up.
+   */
+  public static MealEstimate median(List<MealEstimate> estimates) {
+    var sorted = estimates.stream()
+      .sorted(Comparator.comparingDouble(MealEstimate::kcal)).toList();
+    return sorted.get((sorted.size() - 1) / 2);
   }
 
   public double grams() {

@@ -61,6 +61,11 @@ search. It runs on Opus, which counts noticeably better than Sonnet, and falls
 back to Sonnet when Opus is overloaded. A run takes 5 to 20 seconds, 30 to 60
 with a lookup; the CLI is killed after 120 s.
 
+One run alone scatters: the same plate photographed twice came back a good
+deal apart. So each photo starts three runs at once and keeps the one whose
+kcal lie in the middle; the outlier on either side is dropped. That costs three
+times the tokens, but still counts as one estimate against the daily cap.
+
 While it runs, `GET /v1/meals/estimate/progress` answers the step the run is at
 (`looking`, `searching` with the query, `estimating` with a food's name), read
 off the CLI's stream as it arrives, and the app shows it in the zoom's place.
